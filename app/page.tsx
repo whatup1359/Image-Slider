@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { motion } from "framer-motion"
 
 const Home = () => {
   const [expandedIndex, setExpandedIndex] = useState(0);
@@ -33,11 +34,14 @@ const Home = () => {
           backgroundSize: "cover",
         }}
         >
-          <div className="inset-0 absolute bg-[rgba(0,0,0,0.7)] backdrop-blur z-0"></div>
+          <div className="w-full h-full inset-0 absolute bg-[rgba(0,0,0,0.7)] backdrop-blur z-0"></div>
 
-          <div className="flex w-full max-w-7xl h-[50vh] gap-3 items-center justify-center z-10">
+          <motion.div 
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          className="flex w-full max-w-7xl h-[50vh] gap-3 items-center justify-center z-10">
             {sliding.map((item, index) => (
-              <div
+              <motion.div
                 key={index}
                 onClick={() => handleClick(index)}
                 className={`h-full rounded-2xl bg-white cursor-pointer transition-all duration-500 ease-in-out overflow-hidden ${
@@ -53,9 +57,9 @@ const Home = () => {
                   height={1365}
                   className="w-full h-full object-cover"
                 />
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </main>
     </>
