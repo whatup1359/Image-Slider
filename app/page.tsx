@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { motion } from "framer-motion"
+import { motion } from "framer-motion";
 
 const Home = () => {
   const [expandedIndex, setExpandedIndex] = useState(0);
@@ -27,19 +27,22 @@ const Home = () => {
   return (
     <>
       <main className="w-screen h-screen bg-black overflow-hidden">
-        <div className="w-full h-full overflow-hidden flex items-center justify-center p-4 relative"
-        style={{
-          backgroundImage: `url(${sliding[expandedIndex].image})`,
-          backgroundRepeat: "no-repeat",
-          backgroundSize: "cover",
-        }}
+        <div
+          className="w-full h-full overflow-hidden flex items-center justify-center p-4 relative"
+          style={{
+            backgroundImage: `url(${sliding[expandedIndex].image})`,
+            backgroundRepeat: "no-repeat",
+            backgroundSize: "cover",
+            backgroundPosition: "center"
+          }}
         >
-          <div className="w-full h-full inset-0 absolute bg-[rgba(0,0,0,0.7)] backdrop-blur z-0"></div>
+          <div className="w-full h-full inset-0 absolute bg-[rgba(0,0,0,0.7)] backdrop-blur z-0" />
 
-          <motion.div 
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          className="flex w-full max-w-7xl h-[50vh] gap-3 items-center justify-center z-10">
+          <motion.div
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            className="flex w-full max-w-7xl h-[50vh] gap-3 items-center justify-center z-10"
+          >
             {sliding.map((item, index) => (
               <motion.div
                 key={index}
